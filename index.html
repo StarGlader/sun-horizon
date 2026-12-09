@@ -36,6 +36,7 @@ $('top-view').setAttribute('aria-pressed',cameraEl===90);
 let sky=`<defs><linearGradient id="dome" x2="0" y2="1"><stop stop-color="var(--c-ccddf2)" stop-opacity=".7"/><stop offset="1" stop-color="var(--c-eaf0fa)" stop-opacity=".25"/></linearGradient></defs>`;
 const ry=radius*Math.sin(cameraEl*R);
 sky+=`<path d="M155,310 A245,245 0 0 1 645,310 A245,${ry} 0 0 1 155,310 Z" fill="url(#dome)" stroke="var(--c-b4c7e0)"/><ellipse cx="400" cy="310" rx="245" ry="${ry}" fill="var(--c-e3ebf7)" fill-opacity=".8" stroke="var(--c-748aaa)" stroke-width="2"/>`;
+sky+=line(...skyPoint(0),...skyPoint(180),'var(--c-536e93)',1.2,'id="north-south-axis" vector-effect="non-scaling-stroke"');
 for(const h of [30,60])sky+=path(arcPoints(0,360,h),'var(--c-afc3df)',1,'opacity=".55"');
 for(let az=0;az<180;az+=45){let m=[];for(let t=0;t<=180;t+=2)m.push(skyPoint(t<=90?az:az+180,t<=90?t:180-t));sky+=path(m,'var(--c-afc3df)',1,'opacity=".5"')}
 for(let az=0;az<360;az+=5)sky+=line(...skyPoint(az,0,az%30?.98:.955),...skyPoint(az),'var(--c-8298b7)',1);
