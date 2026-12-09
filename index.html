@@ -36,7 +36,8 @@ $('top-view').setAttribute('aria-pressed',cameraEl===90);
 let sky=`<defs><linearGradient id="dome" x2="0" y2="1"><stop stop-color="var(--c-ccddf2)" stop-opacity=".7"/><stop offset="1" stop-color="var(--c-eaf0fa)" stop-opacity=".25"/></linearGradient></defs>`;
 const ry=radius*Math.sin(cameraEl*R);
 sky+=`<path d="M155,310 A245,245 0 0 1 645,310 A245,${ry} 0 0 1 155,310 Z" fill="url(#dome)" stroke="var(--c-b4c7e0)"/><ellipse cx="400" cy="310" rx="245" ry="${ry}" fill="var(--c-e3ebf7)" fill-opacity=".8" stroke="var(--c-748aaa)" stroke-width="2"/>`;
-sky+=line(...skyPoint(0),...skyPoint(180),'var(--c-536e93)',1.2,'id="north-south-axis" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"');
+sky+=line(...skyPoint(0),...skyPoint(180),'var(--c-536e93)',0.5,'opacity="0.5" id="north-south-axis" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"');
+sky+=line(...skyPoint(90),...skyPoint(270),'var(--c-536e93)',0.5,'opacity="0.5" id="east-west-axis" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"');
 for(const h of [30,60])sky+=path(arcPoints(0,360,h),'var(--c-afc3df)',1,'opacity=".55"');
 for(let az=0;az<180;az+=45){let m=[];for(let t=0;t<=180;t+=2)m.push(skyPoint(t<=90?az:az+180,t<=90?t:180-t));sky+=path(m,'var(--c-afc3df)',1,'opacity=".5"')}
 for(let az=0;az<360;az+=5)sky+=line(...skyPoint(az,0,az%30?.98:.955),...skyPoint(az),'var(--c-8298b7)',1);
@@ -45,7 +46,7 @@ if($('seasons').checked)for(const [dd,c]of[[-23.44,'var(--c-426f91)'],[0,'var(--
 sky+=drawnTrack(p,d,true,'var(--c-286bb6)')+drawnTrack(p,d,false,'var(--c-a84b17)');
 for(const [base,target,color,name]of[[270,a,'var(--c-a84b17)','Закат'],[90,rise,'var(--c-286bb6)','Восход']]){
  const q=skyPoint(target),ref=skyPoint(base);
- sky+=line(...origin,...ref,'var(--c-536e93)',2)+line(...origin,...q,color,3)+path(arcPoints(base,target,0,.4),color,3)+path(arcPoints(base,target),color,4);
+ sky+=line(...origin,...q,color,3)+path(arcPoints(base,target,0,.4),color,3)+path(arcPoints(base,target),color,4);
  sky+=`<circle cx="${q[0]}" cy="${q[1]}" r="8" fill="${color}" stroke="var(--c-f7f4eb)" stroke-width="2"/>`;
  if(Math.abs(offset)>8){const label=skyPoint(target,0,1.1);sky+=txt(label[0],label[1]+5,name,18,label[0]<380?'end':label[0]>420?'start':'middle',halo+` font-weight="650" style="fill:${color}"`)+txt(label[0],label[1]+25,fmt(target)+'°',17,label[0]<380?'end':label[0]>420?'start':'middle',halo+` style="fill:${color}"`)}
  if(Math.abs(offset)>1){const label=skyPoint((base+target)/2,0,.64);sky+=txt(label[0],label[1]+5,fmt(Math.abs(offset))+'°',22,'middle',halo+' font-weight="650"')}
